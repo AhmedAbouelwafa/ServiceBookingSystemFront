@@ -1,0 +1,173 @@
+<div class="container fade-in">
+    <!-- Hero Section -->
+    <header class="header-section">
+        <div class="badge-pill">{{ 'home.badge' | translate }}</div>
+        <div class="hero-title-wrapper floating-anim relative-container">
+            <div class="dashed-circle"></div>
+            <h1 class="hero-title">
+                {{ 'home.title.p1' | translate }} <br> 
+                <span class="text-gradient">{{ 'home.title.p2' | translate }}</span>
+            </h1>
+        </div>
+        <p class="subtitle">{{ 'home.subtitle' | translate }}</p>
+    </header>
+
+    <!-- Services Grid -->
+    <section class="section">
+        <div class="section-header">
+            <h2>Our Top Services</h2>
+            <p>Explore what we perform best</p>
+        </div>
+        <div class="grid services-grid" *ngIf="services.length > 0; else loading">
+            <div class="card service-card" *ngFor="let service of services">
+                <div class="card-image" [style.background-image]="'url(' + service.imageUrl + ')'">
+                    <div class="overlay"></div>
+                    <div class="category-tag">{{ service.category | category }}</div>
+                </div>
+                
+                <div class="card-body">
+                    <div class="card-info">
+                        <h3>{{ service.name }}</h3>
+                        <div class="rating">
+                            <span class="star">★</span> 4.9 (120+ reviews)
+                        </div>
+                        <p class="description">{{ service.description | slice:0:90 }}...</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <div class="price-block">
+                            <span class="label">{{ 'home.starting_at' | translate }}</span>
+                            <span class="price">${{ service.price }}</span>
+                        </div>
+                        <a [routerLink]="['/service', service.id]" class="btn-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-6">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <ng-template #loading>
+        <div class="loading-state">
+            <div class="spinner"></div>
+            <p>{{ 'home.loading' | translate }}</p>
+        </div>
+    </ng-template>
+
+    <!-- About Us Section -->
+    <section class="section about-section">
+        <div class="about-content">
+            <div class="about-text">
+                <span class="section-badge">About Us</span>
+                <h2>We deliver the best quality services</h2>
+                <p>
+                    Target Service Booking has been a leader in the industry for over a decade.
+                    We connect you with top-rated professionals for all your home and office needs.
+                    Our commitment to quality and customer satisfaction is unmatched.
+                </p>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">10k+</span>
+                        <span class="stat-label">Happy Customers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Professionals</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.9</span>
+                        <span class="stat-label">Average Rating</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual">
+                <div class="visual-circle"></div>
+                <div class="visual-card floating-anim-delayed">
+                    <span>Trusted Pro</span>
+                    ⭐⭐⭐⭐⭐
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section features-section">
+        <div class="section-header center">
+            <h2>Why Choose Us</h2>
+            <p>We are different from others</p>
+        </div>
+        <div class="grid features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Fast Booking</h3>
+                <p>Book a service in less than 60 seconds with our streamlined process.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Secure Payment</h3>
+                <p>Your transactions are safe with our top-tier security measures.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>Premium Quality</h3>
+                <p>We only partner with verified and highly rated professionals.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎧</div>
+                <h3>24/7 Support</h3>
+                <p>Our support team is always ready to assist you anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section">
+        <div class="section-header">
+            <h2>What People Say</h2>
+        </div>
+        <div class="testimonials-scroller">
+            <div class="testimonial-card">
+                <p class="quote">"Absolutely amazing service. The team arrived on time and did a fantastic job. Highly recommended!"</p>
+                <div class="user-info">
+                    <div class="avatar">A</div>
+                    <div>
+                        <h4>Ahmed Ali</h4>
+                        <span>Customer</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="quote">"The booking process was so easy and the professional was very polite. Will definitely use again."</p>
+                <div class="user-info">
+                    <div class="avatar">S</div>
+                    <div>
+                        <h4>Sara Smith</h4>
+                        <span>Customer</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="quote">"Best service app I have used so far. Great UI and excellent support."</p>
+                <div class="user-info">
+                    <div class="avatar">M</div>
+                    <div>
+                        <h4>Mohamed Omar</h4>
+                        <span>Customer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to get started?</h2>
+            <p>Join thousands of satisfied customers today.</p>
+            <a routerLink="/register" class="btn-cta">Sign Up Now</a>
+        </div>
+    </section>
+</div>

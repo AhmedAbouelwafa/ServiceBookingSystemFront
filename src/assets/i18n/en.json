@@ -1,0 +1,31 @@
+{
+    "nav": {
+        "home": "Home",
+        "bookings": "My Bookings",
+        "admin": "Admin Dashboard",
+        "profile": "Profile",
+        "login": "Login",
+        "register": "Register",
+        "logout": "Logout",
+        "hello": "Hello"
+    },
+    "home": {
+        "badge": "✨ #1 Service Booking App",
+        "title": {
+            "p1": "Find The Perfect",
+            "p2": "Professional"
+        },
+        "subtitle": "Connect with top-rated experts for home repairs, beauty, cleaning, and more. Trusted by thousands.",
+        "starting_at": "Starting at",
+        "loading": "Loading services..."
+    },
+    "categories": {
+        "cleaning": "Cleaning",
+        "repair": "Repair",
+        "maintenance": "Maintenance",
+        "beauty": "Beauty",
+        "moving": "Moving",
+        "plumbing": "Plumbing",
+        "electrical": "Electrical"
+    }
+}

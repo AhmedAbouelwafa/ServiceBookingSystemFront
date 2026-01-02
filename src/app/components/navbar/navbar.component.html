@@ -1,0 +1,40 @@
+<nav class="navbar-wrapper">
+    <div class="glass navbar-content">
+        <a routerLink="/" class="logo">
+            <span class="logo-icon">Target</span> Service
+        </a>
+
+        <div class="nav-links">
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">{{
+                'nav.home' | translate }}</a>
+
+            <ng-container *ngIf="userId$ | async as user; else guest">
+                <a routerLink="/my-bookings" routerLinkActive="active" class="nav-link">{{ 'nav.bookings' | translate
+                    }}</a>
+                <a *ngIf="user.roles?.includes('Admin')" routerLink="/admin" routerLinkActive="active"
+                    class="nav-link">{{ 'nav.admin' | translate }}</a>
+
+                <div class="user-greeting">
+                    <span class="hello-text">{{ 'nav.hello' | translate }}</span>
+                    <span class="user-name">{{ user.userName || user.username || user.firstName || user.email }}</span>
+                </div>
+
+                <button (click)="logout()" class="btn-logout">{{ 'nav.logout' | translate }}</button>
+            </ng-container>
+
+            <ng-template #guest>
+                <a routerLink="/login" routerLinkActive="active" class="nav-link">{{ 'nav.login' | translate }}</a>
+                <a routerLink="/register" class="btn-primary-sm">{{ 'nav.register' | translate }}</a>
+            </ng-template>
+
+            <div class="toggles">
+                <button (click)="themeService.toggleTheme()" class="icon-btn">
+                    {{ themeService.theme() === 'dark' ? '☀️' : '🌙' }}
+                </button>
+                <button (click)="themeService.toggleLang()" class="lang-btn">
+                    {{ themeService.lang() === 'en' ? 'عربي' : 'EN' }}
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
